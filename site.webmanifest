@@ -1,0 +1,14 @@
+{
+  "name": "cobreai — Gestão de Plantões Médicos",
+  "short_name": "cobreai",
+  "description": "Plataforma de gestão de escalas e plantões médicos para hospitais e empresas de saúde.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#195460",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "cobreai-logo.png", "sizes": "256x256", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

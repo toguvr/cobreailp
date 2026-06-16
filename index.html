@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#195460" />
+
+  <!-- ===================== SEO PRIMÁRIO ===================== -->
+  <title>cobreai | Software de Gestão de Escalas e Plantões Médicos</title>
+  <meta name="description" content="cobreai é a plataforma para hospitais e empresas de saúde gerirem escalas e plantões médicos: troca de plantão, folgas, check-in por reconhecimento facial, fechamento financeiro e app do médico. Solicite uma demonstração." />
+  <meta name="keywords" content="gestão de escalas médicas, software de plantão médico, escala médica online, gestão de plantões, troca de plantão, controle de ponto médico, reconhecimento facial hospital, gestão hospitalar, app para médico, fechamento de plantão" />
+  <meta name="author" content="cobreai" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://cobreai.com.br/" />
+
+  <!-- ===================== OPEN GRAPH / TWITTER ===================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="cobreai" />
+  <meta property="og:title" content="cobreai | Gestão de Escalas e Plantões Médicos" />
+  <meta property="og:description" content="Acabe com a escala em planilha e a troca de plantão no WhatsApp. Escala, folgas, check-in facial e fechamento financeiro em uma plataforma só." />
+  <meta property="og:url" content="https://cobreai.com.br/" />
+  <meta property="og:image" content="https://cobreai.com.br/og-image.jpg" />
+  <meta property="og:image:alt" content="Painel da plataforma cobreai de gestão de plantões médicos" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="cobreai | Gestão de Escalas e Plantões Médicos" />
+  <meta name="twitter:description" content="A plataforma que organiza escalas, folgas, check-in facial e o financeiro dos plantões da sua unidade de saúde." />
+  <meta name="twitter:image" content="https://cobreai.com.br/og-image.jpg" />
+
+  <!-- ===================== ÍCONES ===================== -->
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="cobreai-logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ===================== DADOS ESTRUTURADOS (JSON-LD) ===================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://cobreai.com.br/#organization",
+        "name": "cobreai",
+        "url": "https://cobreai.com.br/",
+        "logo": "https://cobreai.com.br/cobreai-logo.png",
+        "email": "cobreai@togu.dev",
+        "areaServed": "BR",
+        "description": "Plataforma de gestão de escalas e plantões médicos para hospitais e empresas de saúde."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "cobreai",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL", "description": "Sob consulta / demonstração gratuita" },
+        "description": "Software para gestão de escalas médicas, troca de plantão, folgas, check-in por reconhecimento facial e fechamento financeiro de plantões.",
+        "publisher": { "@id": "https://cobreai.com.br/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O que é a plataforma cobreai?",
+            "acceptedAnswer": { "@type": "Answer", "text": "É um software de gestão de escalas e plantões médicos para hospitais e empresas de saúde. Centraliza a montagem da escala, trocas e folgas, o check-in dos profissionais por reconhecimento facial e o fechamento financeiro dos plantões." }
+          },
+          {
+            "@type": "Question",
+            "name": "Para quem o cobreai é indicado?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hospitais, prontos-socorros, cooperativas e empresas de gestão médica que precisam organizar plantões de vários profissionais em uma ou mais unidades." }
+          },
+          {
+            "@type": "Question",
+            "name": "O check-in por reconhecimento facial substitui o ponto?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. O profissional registra presença por reconhecimento facial no totem da unidade, comprovando o cumprimento do plantão e alimentando automaticamente o fechamento de horas e pagamentos." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como contratar ou ver uma demonstração?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Preencha o formulário de contato nesta página. Nossa equipe retorna para entender a sua operação e apresentar a plataforma." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- ===================== CSS (inline para zero request bloqueante) ===================== -->
+  <style>
+    :root {
+      --teal: #4E9594;
+      --teal-light: #5CB0AB;
+      --teal-dark: #195460;
+      --red: #D54C46;
+      --ink: #14242a;
+      --muted: #5b6b70;
+      --line: #e4ecee;
+      --bg: #ffffff;
+      --bg-soft: #f4f8f8;
+      --radius: 16px;
+      --shadow: 0 18px 40px -24px rgba(25, 84, 96, .55);
+      --maxw: 1140px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: -.02em; font-weight: 700; }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+    h3 { font-size: 1.18rem; }
+    p { color: var(--muted); }
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+    .eyebrow {
+      display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--teal); background: rgba(78,149,148,.1);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .section { padding: 84px 0; }
+    .section-head { max-width: 720px; margin: 0 auto 48px; text-align: center; }
+    .section-head p { margin-top: 12px; font-size: 1.05rem; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 1rem; padding: 14px 26px; border-radius: 999px;
+      border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 12px 26px -12px rgba(213,76,70,.8); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -12px rgba(213,76,70,.9); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .btn-outline { background: #fff; color: var(--teal-dark); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .btn-lg { padding: 16px 34px; font-size: 1.05rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.86);
+      backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; color: var(--teal-dark); letter-spacing: -.03em; }
+    .brand svg { width: 30px; height: 30px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; box-shadow: 0 4px 12px -4px rgba(25,84,96,.35); }
+    .footer .brand-logo { box-shadow: none; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: .96rem; font-weight: 500; color: var(--ink); transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-toggle { display: none; background: none; border: 0; cursor: pointer; flex-direction: column; gap: 5px; padding: 8px; }
+    .nav-toggle span { width: 24px; height: 2px; background: var(--teal-dark); border-radius: 2px; transition: .25s; }
+
+    /* Hero */
+    .hero {
+      position: relative; color: #fff; padding: 90px 0 100px;
+      background: radial-gradient(1100px 500px at 80% -10%, #2c7d83 0%, transparent 60%), linear-gradient(160deg, var(--teal-dark) 0%, #0f3a44 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); color: #fff; margin-bottom: 20px; }
+    .hero h1 span { color: var(--teal-light); }
+    .hero-lead { font-size: 1.18rem; color: rgba(255,255,255,.9); max-width: 540px; }
+    .hero .eyebrow { color: #fff; background: rgba(255,255,255,.14); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .hero-trust { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+    .hero-trust div strong { display: block; font-size: 1.7rem; color: #fff; }
+    .hero-trust div span { font-size: .9rem; color: rgba(255,255,255,.78); }
+
+    /* Mockup do produto (CSS puro, sem peso de imagem) */
+    .mock {
+      background: #fff; border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+      transform: rotate(.5deg);
+    }
+    .mock-bar { display: flex; gap: 6px; padding: 4px 4px 14px; }
+    .mock-bar i { width: 11px; height: 11px; border-radius: 50%; background: #d8e3e4; }
+    .mock-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 12px; background: var(--bg-soft); margin-bottom: 10px; }
+    .mock-row:nth-child(2) { border-left: 4px solid var(--teal); }
+    .mock-row:nth-child(3) { border-left: 4px solid var(--red); }
+    .mock-row:nth-child(4) { border-left: 4px solid var(--teal-light); }
+    .mock-tag { font-size: .7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; color: #fff; }
+    .mock-name { font-weight: 600; font-size: .92rem; color: var(--ink); }
+    .mock-sub { font-size: .76rem; color: var(--muted); }
+    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .mock-card { background: linear-gradient(140deg, var(--teal) 0%, var(--teal-dark) 100%); color: #fff; border-radius: 12px; padding: 14px; }
+    .mock-card strong { font-size: 1.35rem; display: block; }
+    .mock-card span { font-size: .74rem; opacity: .85; }
+
+    /* Logos / faixa */
+    .strip { background: var(--bg-soft); padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .strip p { text-align: center; font-size: .92rem; font-weight: 500; }
+    .strip b { color: var(--teal-dark); }
+
+    /* Dores */
+    .pains { background: var(--bg); }
+    .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .pain {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; position: relative;
+    }
+    .pain .x { color: var(--red); font-weight: 800; font-size: 1.1rem; }
+    .pain h3 { margin: 10px 0 6px; }
+    .pain p { font-size: .96rem; }
+
+    /* Recursos (o que o app faz) */
+    .features { background: var(--bg-soft); }
+    .feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .feat {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px 24px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+    }
+    .feat:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .feat .ic {
+      width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center;
+      background: rgba(78,149,148,.12); margin-bottom: 16px;
+    }
+    .feat .ic svg { width: 26px; height: 26px; stroke: var(--teal-dark); }
+    .feat h3 { margin-bottom: 8px; color: var(--ink); }
+    .feat p { font-size: .95rem; }
+
+    /* Como funciona */
+    .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; counter-reset: step; }
+    .step { text-align: center; padding: 10px; }
+    .step .n {
+      width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%;
+      background: linear-gradient(140deg, var(--teal) 0%, var(--teal-dark) 100%); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; box-shadow: var(--shadow);
+    }
+    .step h3 { margin-bottom: 6px; }
+    .step p { font-size: .92rem; }
+
+    /* Para quem */
+    .audience { background: var(--teal-dark); color: #fff; }
+    .audience .section-head h2, .audience .section-head p { color: #fff; }
+    .aud-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .aud {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .aud h3 { color: #fff; margin-bottom: 8px; }
+    .aud p { color: rgba(255,255,255,.82); font-size: .95rem; }
+
+    /* Benefícios destacados */
+    .benefits-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+    .benefit { text-align: center; }
+    .benefit strong { display: block; font-size: 2.2rem; color: var(--teal-dark); letter-spacing: -.03em; }
+    .benefit span { font-size: .95rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq { max-width: 800px; margin: 0 auto; }
+    details {
+      border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; margin-bottom: 12px; background: #fff;
+    }
+    details[open] { border-color: var(--teal); }
+    summary {
+      list-style: none; cursor: pointer; font-weight: 600; padding: 18px 0; display: flex;
+      justify-content: space-between; align-items: center; gap: 16px; color: var(--ink);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.5rem; color: var(--teal); font-weight: 400; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 0 18px; font-size: .96rem; }
+
+    /* CTA + Formulário */
+    .contact { background: var(--bg-soft); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+    .contact-copy h2 { margin-bottom: 14px; }
+    .contact-list { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+    .contact-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .98rem; color: var(--ink); }
+    .contact-list svg { width: 22px; height: 22px; stroke: var(--teal); flex-shrink: 0; margin-top: 2px; }
+    .form-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: var(--shadow); }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 10px;
+      font: inherit; font-size: .96rem; color: var(--ink); background: #fff; transition: border-color .2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal); }
+    .field textarea { resize: vertical; min-height: 96px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-note { font-size: .8rem; color: var(--muted); margin-top: 10px; text-align: center; }
+    .form-msg { display: none; padding: 14px; border-radius: 10px; font-size: .95rem; margin-bottom: 16px; }
+    .form-msg.ok { display: block; background: rgba(78,149,148,.12); color: var(--teal-dark); border: 1px solid var(--teal); }
+    .form-msg.err { display: block; background: rgba(213,76,70,.1); color: #9b2f2a; border: 1px solid var(--red); }
+
+    /* Footer */
+    .footer { background: var(--ink); color: rgba(255,255,255,.72); padding: 56px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+    .footer .brand { color: #fff; }
+    .footer h4 { color: #fff; font-size: .95rem; margin-bottom: 14px; letter-spacing: .02em; }
+    .footer a { display: block; font-size: .92rem; padding: 4px 0; color: rgba(255,255,255,.72); transition: color .2s; }
+    .footer a:hover { color: var(--teal-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    /* Animação de entrada */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Responsivo */
+    @media (max-width: 920px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .pain-grid, .feat-grid, .aud-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid, .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 60px 0; }
+      .nav-links, .nav-actions .btn-text { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0;
+        background: #fff; padding: 20px 22px; gap: 16px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .pain-grid, .feat-grid, .aud-grid, .steps-grid, .benefits-grid, .footer-grid, .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 60px 0 70px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="cobreai — página inicial">
+        <img src="cobreai-logo.png" alt="cobreai" class="brand-logo" width="34" height="34" />
+        cobreai
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#para-quem">Para quem</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#contato" class="btn btn-primary" style="padding:10px 20px">Falar com a gente</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Gestão de escalas e plantões médicos</span>
+          <h1>Toda a escala da sua unidade de saúde <span>em um só lugar</span></h1>
+          <p class="hero-lead">O cobreai organiza plantões, trocas e folgas, registra a presença por reconhecimento facial e fecha o financeiro automaticamente — sem planilha e sem troca de plantão perdida no WhatsApp.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary btn-lg">Solicitar demonstração</a>
+            <a href="#recursos" class="btn btn-ghost btn-lg">Ver recursos</a>
+          </div>
+          <div class="hero-trust">
+            <div><strong>1 plataforma</strong><span>web, app do médico e totem</span></div>
+            <div><strong>Multi-hospital</strong><span>várias unidades e empresas</span></div>
+            <div><strong>Presença real</strong><span>check-in por biometria facial</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mock" role="img" aria-label="Exemplo do painel de escala do cobreai com plantões e indicadores">
+            <div class="mock-bar"><i></i><i></i><i></i></div>
+            <div class="mock-row">
+              <div><div class="mock-name">Escala — Pronto-socorro</div><div class="mock-sub">Segunda-feira · 12 plantões</div></div>
+              <span class="mock-tag" style="background:var(--teal)">Completa</span>
+            </div>
+            <div class="mock-row">
+              <div><div class="mock-name">Dr. Marina Alves</div><div class="mock-sub">Clínica · 07h–19h · check-in 06:58</div></div>
+              <span class="mock-tag" style="background:var(--teal-light)">Presente</span>
+            </div>
+            <div class="mock-row">
+              <div><div class="mock-name">Troca solicitada</div><div class="mock-sub">Dr. Paulo → Dr. Helena</div></div>
+              <span class="mock-tag" style="background:var(--red)">Aprovar</span>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-card"><strong>R$ 184k</strong><span>a pagar no mês</span></div>
+              <div class="mock-card" style="background:linear-gradient(140deg,#5CB0AB,#4E9594)"><strong>98,6%</strong><span>plantões cobertos</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAIXA DE CREDIBILIDADE ===================== -->
+    <div class="strip">
+      <div class="container">
+        <p>Usado por <b>hospitais, prontos-socorros e empresas de gestão médica</b> para coordenar plantões com segurança e transparência.</p>
+      </div>
+    </div>
+
+    <!-- ===================== DORES ===================== -->
+    <section class="section pains">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">O problema</span>
+          <h2>Gerir plantão no improviso custa caro</h2>
+          <p>Planilha que ninguém atualiza, troca combinada por mensagem e fechamento manual abrem espaço para falhas que viram prejuízo e risco trabalhista.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain reveal"><span class="x">✕</span><h3>Escala em planilha</h3><p>Versões desencontradas, buracos na cobertura e ninguém sabe qual é a escala válida de hoje.</p></div>
+          <div class="pain reveal"><span class="x">✕</span><h3>Troca no WhatsApp</h3><p>Plantão trocado “no combinado”, sem registro nem aprovação — e a conta não bate no fim do mês.</p></div>
+          <div class="pain reveal"><span class="x">✕</span><h3>Presença sem prova</h3><p>Sem comprovação de quem realmente cumpriu o plantão, o pagamento vira discussão.</p></div>
+          <div class="pain reveal"><span class="x">✕</span><h3>Fechamento manual</h3><p>Horas conferidas a mão, atraso no pagamento dos médicos e retrabalho do financeiro.</p></div>
+          <div class="pain reveal"><span class="x">✕</span><h3>Falta de visão</h3><p>Sem indicadores, a gestão descobre os problemas tarde demais — quando já viraram custo.</p></div>
+          <div class="pain reveal"><span class="x">✕</span><h3>Várias unidades, zero padrão</h3><p>Cada hospital faz de um jeito e a operação não escala.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RECURSOS / O QUE O APP FAZ ===================== -->
+    <section id="recursos" class="section features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">A solução</span>
+          <h2>Tudo que sua operação de plantões precisa</h2>
+          <p>Da montagem da escala ao pagamento do médico, o cobreai conecta cada etapa em um fluxo único e auditável.</p>
+        </div>
+        <div class="feat-grid">
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+            <h3>Escala de plantões</h3>
+            <p>Monte a escala por unidade, especialidade e turno, com escalas fixas, vagas em aberto e cobertura visível em tempo real.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M16 3l5 5-5 5M21 8H9M8 21l-5-5 5-5M3 16h12"/></svg></div>
+            <h3>Trocas e folgas</h3>
+            <p>Solicitação, aprovação e histórico de trocas e folgas dentro do sistema. Nada de “combinado” sem rastro.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg></div>
+            <h3>Check-in por reconhecimento facial</h3>
+            <p>O profissional registra presença no totem por biometria facial, comprovando o plantão cumprido sem fraude.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+            <h3>App do médico</h3>
+            <p>Cada profissional vê sua escala, pede troca, registra folga e acompanha pagamentos no celular.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <h3>Fechamento financeiro</h3>
+            <p>Horas cumpridas viram pagamento automaticamente: valores por plantão, fechamento mensal e documentos de faturamento.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></div>
+            <h3>Multi-hospital e multiempresa</h3>
+            <p>Gerencie várias unidades e empresas com um padrão só, cada uma com suas regras e seus acessos.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <h3>Comunicação e avisos</h3>
+            <p>Notificações push, comunicados e lembretes mantêm a equipe alinhada sobre escala e mudanças.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></div>
+            <h3>Dashboard e relatórios</h3>
+            <p>Cobertura, custos, horas e produtividade em painéis prontos para a tomada de decisão.</p>
+          </article>
+          <article class="feat reveal">
+            <div class="ic"><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Auditoria e segurança</h3>
+            <p>Cada ação fica registrada. Controle de acessos por papel e trilha de auditoria completa, alinhado à LGPD.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Da implantação ao pagamento, em 4 passos</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step reveal"><div class="n">1</div><h3>Configuramos sua operação</h3><p>Cadastramos unidades, especialidades, profissionais e as regras de cada escala.</p></div>
+          <div class="step reveal"><div class="n">2</div><h3>A equipe usa no dia a dia</h3><p>Médicos veem a escala no app, pedem trocas e folgas e fazem check-in no totem.</p></div>
+          <div class="step reveal"><div class="n">3</div><h3>Tudo fica registrado</h3><p>Presença, trocas e horas são comprovadas e auditadas automaticamente.</p></div>
+          <div class="step reveal"><div class="n">4</div><h3>O financeiro fecha sozinho</h3><p>O sistema calcula valores e gera o fechamento, acabando com a conferência manual.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFÍCIOS / NÚMEROS ===================== -->
+    <section class="section" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit reveal"><strong>−90%</strong><span>do tempo gasto montando escala<br><small style="opacity:.7">*estimativa, ajuste com dados reais</small></span></div>
+          <div class="benefit reveal"><strong>0</strong><span>troca de plantão sem registro</span></div>
+          <div class="benefit reveal"><strong>100%</strong><span>dos plantões com presença comprovada</span></div>
+          <div class="benefit reveal"><strong>+visão</strong><span>de custos e cobertura em tempo real</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARA QUEM ===================== -->
+    <section id="para-quem" class="section audience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Para quem é</span>
+          <h2>Feito para quem coordena muitos plantões</h2>
+          <p>Se a sua operação depende de escalar profissionais em turnos, o cobreai foi feito para você.</p>
+        </div>
+        <div class="aud-grid">
+          <div class="aud reveal"><h3>Hospitais e prontos-socorros</h3><p>Garanta cobertura 24/7, presença comprovada e fechamento sem dor de cabeça em cada setor.</p></div>
+          <div class="aud reveal"><h3>Empresas de gestão médica</h3><p>Padronize a operação de plantões entre contratos e unidades, com transparência para o cliente.</p></div>
+          <div class="aud reveal"><h3>Cooperativas e grupos médicos</h3><p>Dê ao corpo clínico autonomia no app e mantenha o controle financeiro centralizado.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2>Perguntas que sempre recebemos</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary>O que é a plataforma cobreai?</summary><p>É um software de gestão de escalas e plantões médicos para hospitais e empresas de saúde. Centraliza a montagem da escala, as trocas e folgas, o check-in dos profissionais por reconhecimento facial e o fechamento financeiro dos plantões.</p></details>
+          <details><summary>O check-in por reconhecimento facial substitui o ponto?</summary><p>Sim. O profissional registra presença por biometria facial no totem da unidade, comprovando o cumprimento do plantão e alimentando automaticamente o fechamento de horas e pagamentos.</p></details>
+          <details><summary>Funciona para mais de uma unidade ou empresa?</summary><p>Sim. O cobreai é multi-hospital e multiempresa: você gerencia várias unidades com regras e acessos próprios, mantendo um padrão único de operação.</p></details>
+          <details><summary>O médico precisa instalar algo?</summary><p>O profissional usa o app do cobreai no celular para ver a escala, pedir trocas e folgas e acompanhar pagamentos. A presença é registrada no totem da unidade.</p></details>
+          <details><summary>Como vejo uma demonstração?</summary><p>Preencha o formulário de contato abaixo. Nossa equipe retorna para entender a sua operação e apresentar a plataforma na prática.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="section contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Fale com a gente</span>
+          <h2>Pronto para profissionalizar seus plantões?</h2>
+          <p>Conte um pouco da sua operação e nossa equipe entra em contato para apresentar o cobreai e montar uma proposta sob medida.</p>
+          <ul class="contact-list">
+            <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Demonstração guiada com um especialista</li>
+            <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Implantação acompanhada, sem virar o jogo de uma vez</li>
+            <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Suporte e treinamento para a sua equipe</li>
+            <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Ou escreva direto: <a href="mailto:cobreai@togu.dev" style="color:var(--teal-dark);font-weight:600">cobreai@togu.dev</a></li>
+          </ul>
+        </div>
+
+        <div class="form-card reveal">
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          <form id="leadForm" action="https://formsubmit.co/cobreai@togu.dev" method="POST">
+            <!-- Config FormSubmit -->
+            <input type="hidden" name="_subject" value="Novo lead — Landing cobreai" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <!-- Honeypot anti-spam -->
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field">
+              <label for="name">Nome*</label>
+              <input id="name" name="Nome" type="text" required placeholder="Seu nome" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="company">Empresa / hospital*</label>
+                <input id="company" name="Empresa" type="text" required placeholder="Nome da instituição" />
+              </div>
+              <div class="field">
+                <label for="role">Cargo</label>
+                <input id="role" name="Cargo" type="text" placeholder="Ex.: Diretor(a), Gestor(a)" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email*</label>
+                <input id="email" name="Email" type="email" required placeholder="voce@empresa.com.br" />
+              </div>
+              <div class="field">
+                <label for="phone">WhatsApp / Telefone*</label>
+                <input id="phone" name="Telefone" type="tel" required placeholder="(00) 00000-0000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="size">Quantos plantões por mês (aprox.)?</label>
+              <select id="size" name="Volume de plantões">
+                <option value="">Selecione</option>
+                <option>Até 100</option>
+                <option>100 a 500</option>
+                <option>500 a 2.000</option>
+                <option>Mais de 2.000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="Mensagem" placeholder="Conte rapidamente sobre sua operação"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Solicitar demonstração</button>
+            <p class="form-note">Resposta em até 1 dia útil. Seus dados são usados apenas para contato (LGPD).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;color:#fff">
+            <img src="cobreai-logo.png" alt="cobreai" class="brand-logo" width="34" height="34" />
+            cobreai
+          </div>
+          <p style="color:rgba(255,255,255,.6);max-width:340px;font-size:.92rem">Plataforma de gestão de escalas e plantões médicos para hospitais e empresas de saúde.</p>
+        </div>
+        <div>
+          <h4>Plataforma</h4>
+          <a href="#recursos">Recursos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#para-quem">Para quem</a>
+          <a href="#faq">Dúvidas</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="#contato">Solicitar demonstração</a>
+          <a href="mailto:cobreai@togu.dev">cobreai@togu.dev</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> cobreai. Todos os direitos reservados.</span>
+        <span>Feito para a saúde no Brasil 🇧🇷</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JS (mínimo, defer) ===================== -->
+  <script>
+    // Menu mobile
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    toggle && toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links && links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { links.classList.remove('open'); });
+    });
+
+    // Ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll (IntersectionObserver — leve, nativo)
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+
+    // Envio do formulário via AJAX (mantém o usuário na página).
+    // Sem JS, o form faz POST normal e o FormSubmit mostra a página de obrigado.
+    var form = document.getElementById('leadForm');
+    var msg = document.getElementById('formMsg');
+    form && form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      var original = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      msg.className = 'form-msg';
+      fetch('https://formsubmit.co/ajax/cobreai@togu.dev', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        form.reset();
+        msg.textContent = 'Recebemos seu contato! Nossa equipe retorna em até 1 dia útil.';
+        msg.className = 'form-msg ok';
+        msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () {
+        msg.textContent = 'Não foi possível enviar agora. Tente novamente ou escreva para cobreai@togu.dev.';
+        msg.className = 'form-msg err';
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = original; });
+    });
+  </script>
+</body>
+</html>
